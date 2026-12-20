@@ -1,5 +1,6 @@
 # TRIZHAX CAM PRO
 
+
 **Capture. Create. Master the shot.**
 
 A DSLR-style camera and photo app that runs in the browser. It opens a live camera preview, takes photos, records video, helps you compose with overlays, and edits photos. Everything stays on your device. Created by TRIZHAX.
@@ -163,5 +164,6 @@ Where data is stored:
 TRIZHAX CAM PRO was created by TRIZHAX.
 
 License: not chosen yet. Add a `LICENSE` file before sharing the code publicly.
-#   T R I Z H A X - C A M - P R O  
+#   T R I Z H A X - C A M - P R O 
+ 
  

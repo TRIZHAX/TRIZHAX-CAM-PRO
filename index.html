@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>TRIZHAX CAM PRO</title>
+<meta name="claude:search" content="TRIZHAX CAM PRO is a dark, DSLR-style camera app. It opens a live camera preview, takes photos and records video, and offers shooting modes, composition grids, an exposure analyser, a gallery stored on the device and a photo editor. Similar to a pro camera app for the phone browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TRIZHAX CAM"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23050505'/%3E%3Ccircle cx='24' cy='24' r='19' fill='none' stroke='%23d9a93c' stroke-width='3'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%23d9a93c'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#050505;--pn:#171717;--bd:#383838;--tx:#fff;--mu:#8e8e8e;--ac:#d9a93c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{display:flex;flex-direction:column;overflow:hidden;height:100dvh}
+main{flex:1;min-height:0;position:relative;overflow:auto}
+.v{display:none;height:100%}.v.on{display:flex;flex-direction:column}
+nav{display:flex;border-top:1px solid var(--bd);background:var(--pn)}
+nav button{flex:1;min-height:48px;background:none;border:0;color:var(--mu);font:inherit}
+nav button.on{color:var(--ac);box-shadow:inset 0 2px var(--ac)}
+button,select{font:inherit;color:var(--tx)}
+.b{min-height:44px;padding:0 14px;background:var(--pn);border:1px solid var(--bd);border-radius:6px}
+.b.on,.b.ac{border-color:var(--ac);color:var(--ac)}
+.stage{position:relative;margin:0 auto;width:min(100%,calc(58dvh*var(--ar,.75)));background:#000;overflow:hidden;flex:none}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage video{object-fit:cover}
+#cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;color:var(--ac);pointer-events:none}
+#rec{position:absolute;top:8px;left:8px;background:#000a;padding:2px 8px;border-radius:4px;color:#ff5a4d}
+#ai{position:absolute;bottom:8px;left:8px;right:8px;background:#000b;padding:6px 10px;border-radius:6px;font-size:13px}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;flex-wrap:wrap}
+.shut{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:#fff0;padding:0;position:relative}
+.shut::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+.shut.vid::after{background:#e5382c}.shut.rec::after{inset:20px;border-radius:6px}
+.pan{padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--pn);border:1px solid var(--bd);border-radius:6px;padding:10px 12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+label.s{display:flex;align-items:center;gap:8px}label.s span{width:96px;color:var(--mu)}label.s input{flex:1}
+.mu{color:var(--mu)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px}
+.grid .t{aspect-ratio:1;background:#111 center/cover;border:1px solid var(--bd);border-radius:4px;position:relative;padding:0}
+.grid .t i{position:absolute;right:4px;bottom:2px;font-style:normal;color:var(--ac)}
+h2{margin:0;font-size:16px;font-weight:600}h3{margin:0;font-size:14px;color:var(--ac);font-weight:600}
+#tst{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#000;padding:8px 14px;border-radius:6px;display:none;z-index:9;max-width:90%}
+#vw{position:fixed;inset:0;background:var(--bg);z-index:8;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#vw .m{flex:1;min-height:0;display:flex}#vw .m img,#vw .m video{max-width:100%;max-height:100%;margin:auto}
+.cw{display:flex;justify-content:center;padding:8px;background:#000}#ec{max-width:100%;max-height:44dvh}
+#hd{display:flex;align-items:center;gap:10px;padding:6px 12px;border-bottom:1px solid var(--bd);background:var(--pn)}
+#hd svg{width:30px;height:30px;flex:none}#hd b{display:block;letter-spacing:.14em;font-size:14px;line-height:1.2}#hd small{display:block;color:var(--mu);font-size:11px;line-height:1.2}
+#sp{position:fixed;inset:0;z-index:20;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .4s}
+#sp svg{width:104px;height:104px}#sp b{letter-spacing:.2em;font-size:20px}#sp small{color:var(--mu)}
+input,select{font-size:16px}button,select,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+#vw{padding-bottom:env(safe-area-inset-bottom,0px)}#vw .bar{gap:6px}#vw .bar .b{min-height:40px;padding:0 10px}
+@media (max-height:480px){#hd{display:none}}
+/* desktop layout: side menu, large preview, controls panel on the right */
+html.desk body{display:grid;grid-template-columns:190px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+html.desk #hd{grid-column:1/3;grid-row:1}
+html.desk nav{grid-column:1;grid-row:2;flex-direction:column;border-top:0;border-right:1px solid var(--bd);padding-top:8px}
+html.desk nav button{flex:none;text-align:left;padding:0 20px}
+html.desk nav button.on{box-shadow:inset 3px 0 var(--ac)}
+html.desk main{grid-column:2;grid-row:2}
+html.desk #v-cam.on{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:minmax(0,1fr) auto;height:100%}
+html.desk #v-cam .stage{grid-column:1;grid-row:1;margin:auto;width:min(100%,calc((100dvh - 170px)*var(--ar,.75)))}
+html.desk #v-cam .bar{grid-column:1;grid-row:2;justify-content:center;gap:28px}
+html.desk #v-cam .pan{grid-column:2;grid-row:1/3;overflow:auto;border-left:1px solid var(--bd)}
+html.desk .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+html.desk #edw:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 380px;height:100%}
+html.desk #edw .cw{align-items:center}html.desk #ec{max-height:calc(100dvh - 90px)}
+html.desk #edw .pan{overflow:auto;border-left:1px solid var(--bd)}
+html.desk #v-modes>.pan,html.desk #v-set>.pan{max-width:820px}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#0b0b0b" stroke="#d9a93c" stroke-width="2.5"/><g stroke="#d9a93c" stroke-width="2.2" stroke-linecap="round"><path d="M24 5L33 22"/><path d="M24 5L33 22" transform="rotate(60 24 24)"/><path d="M24 5L33 22" transform="rotate(120 24 24)"/><path d="M24 5L33 22" transform="rotate(180 24 24)"/><path d="M24 5L33 22" transform="rotate(240 24 24)"/><path d="M24 5L33 22" transform="rotate(300 24 24)"/></g><circle cx="24" cy="24" r="5" fill="#d9a93c"/></symbol></svg>
+<div id="sp" role="presentation"><svg><use href="#lg"/></svg><b>TRIZHAX CAM PRO</b><small>Capture. Create. Master the shot.</small><small>Created by TRIZHAX</small></div>
+<header id="hd"><svg role="img" aria-label="TRIZHAX CAM PRO logo"><use href="#lg"/></svg><div><b>TRIZHAX CAM PRO</b><small>Capture. Create. Master the shot.</small></div></header>
+<main>
+<section class="v on" id="v-cam">
+ <div class="stage" id="stage" style="aspect-ratio:3/4"><video id="vid" playsinline muted autoplay></video><canvas id="ov"></canvas><div id="cd"></div><div id="rec" hidden></div><div id="ai" hidden></div></div>
+ <div class="bar">
+  <button class="b" id="bsw" aria-label="Switch camera">Flip</button>
+  <button class="shut" id="shut" aria-label="Capture"></button>
+  <button class="b" id="bpv">Photo</button>
+ </div>
+ <div class="pan">
+  <div class="row"><select class="b" id="asp"><option value="3/4">3:4</option><option value="9/16">9:16</option><option value="1/1">1:1</option><option value="4/3">4:3</option><option value="16/9">16:9</option></select>
+   <select class="b" id="tmr"><option value="0">No timer</option><option value="3">3 s</option><option value="10">10 s</option></select>
+   <select class="b" id="res"><option value="1280">720p</option><option value="1920" selected>1080p</option><option value="3840">4K</option></select>
+   <button class="b" id="bai">AI exposure check: off</button></div>
+  <div class="card"><h3>Overlays</h3><div class="row" id="ovs"></div>
+   <label class="s"><span>Opacity</span><input type="range" id="oop" min="0.1" max="1" step="0.05" value="0.6"></label>
+   <label class="s"><span>Color</span><input type="color" id="ocl" value="#d9a93c"></label>
+   <p class="mu" id="ovt" style="margin:6px 0 0"></p></div>
+  <div class="card"><h3>Controls on this device</h3><div class="pan" id="ctl" style="padding:6px 0 0">Start the camera to detect controls.</div></div>
+  <p class="mu" id="msg"></p>
+ </div>
+</section>
+<section class="v" id="v-modes"><div class="pan"><h2>Shooting modes</h2><p class="mu">Choosing a mode sets what Safari lets us control and lists what you set by hand.</p><div class="row" id="mlist"></div><div class="card" id="minfo">Pick a mode.</div></div></section>
+<section class="v" id="v-gal"><div class="bar"><select class="b" id="gf" aria-label="Filter gallery"></select><input class="b" id="gan" maxlength="30" placeholder="New album" aria-label="New album name" style="flex:1;min-width:100px;color:#fff"><button class="b" id="gaa">Add album</button><button class="b" id="gad">Delete album</button></div><div id="gempty" class="pan mu">Nothing here yet. Take a photo or record a video.</div><div class="grid" id="gg"></div></section>
+<section class="v" id="v-ed"><div id="edempty" class="pan mu">Open a photo from the gallery and choose Edit.</div>
+ <div id="edw" hidden><div class="cw"><canvas id="ec"></canvas></div><div class="pan"><div class="row" id="epl"></div>
+  <div id="esl"></div><div class="row"><button class="b" id="ecmp">Hold to compare</button><button class="b" id="ers">Reset</button><button class="b ac" id="esv">Save edited copy</button></div><div class="row"><input class="b" id="epn" maxlength="30" placeholder="Preset name" aria-label="Preset name" style="flex:1;min-width:120px"><button class="b" id="epsv">Save as preset</button><button class="b" id="eprn">Rename</button><button class="b" id="epdp">Duplicate</button><button class="b" id="epdl">Delete preset</button></div><p class="mu">The original stays untouched. Edits are saved as a new JPEG.</p></div></div></section>
+<section class="v" id="v-set"><div class="pan"><h2>TRIZHAX CAM PRO</h2><p class="mu" style="margin:0">Created by TRIZHAX. Capture. Create. Master the shot.</p>
+ <div class="card"><h3>This browser</h3><pre id="caps" style="white-space:pre-wrap;margin:6px 0 0;font:inherit"></pre></div>
+ <div class="card"><h3>Storage</h3><div id="sto" class="mu"></div></div>
+ <div class="card"><h3>Layout</h3><div class="row" style="margin-top:6px"><select class="b" id="lay" aria-label="Layout"><option value="auto">Auto</option><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select><span class="mu" id="layn"></span></div><p class="mu" style="margin:6px 0 0">Auto picks the desktop layout on wide screens with a mouse or trackpad. On desktop, press Space to take a photo or start and stop recording.</p></div>
+ <div class="card"><h3>Saving to Photos</h3><p class="mu" style="margin:6px 0 0">Browsers cannot write to the Photos library directly. Open a file in the gallery, tap Share, then choose Save Image or Save Video in the iOS sheet. A file counts as saved only after you confirm there. Everything stays on this device.</p></div></div></section>
+</main>
+<div id="tst"></div>
+<div id="vw"><div class="m" id="vm"></div><div class="bar"><button class="b" id="vx">Close</button><button class="b" id="vf">Favorite</button><select class="b" id="va" aria-label="Album"></select><button class="b" id="ve">Edit</button><button class="b" id="vs">Share</button><button class="b" id="vd">Download</button><button class="b" id="vr">Delete</button></div></div>
+<nav id="nav"><button data-v="cam" class="on">Camera</button><button data-v="modes">Modes</button><button data-v="gal">Gallery</button><button data-v="ed">Edit</button><button data-v="set">Info</button></nav>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let stream,track,caps={},facing="environment",kind="photo",recorder,chunks=[],recT,recS,aiT,mode=null,curId=null,edit=null;
+function toast(t){const e=$("#tst");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3200)}
+function show(v){$$(".v").forEach(e=>e.classList.toggle("on",e.id=="v-"+v));$$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));
+ if(v=="cam")startCam();else stopCam();if(v=="gal")renderGal();if(v=="set")info()}
+$("#nav").onclick=e=>{if(e.target.dataset.v)show(e.target.dataset.v)};
+
+/* storage */
+const dbp=new Promise((ok,no)=>{const r=indexedDB.open("trizhaxcam",1);r.onupgradeneeded=()=>r.result.createObjectStore("m",{keyPath:"id",autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function tx(mode,fn){const d=await dbp;return new Promise((ok,no)=>{const t=d.transaction("m",mode),s=t.objectStore("m"),q=fn(s);t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})}
+const dbAdd=o=>tx("readwrite",s=>s.add(o)),dbAll=()=>tx("readonly",s=>s.getAll()),dbPut=o=>tx("readwrite",s=>s.put(o)),dbDel=id=>tx("readwrite",s=>s.delete(id));
+async function save(blob,k,extra={}){try{await dbAdd({blob,kind:k,type:blob.type,ts:Date.now(),mode:mode?mode.n:"Manual",fav:0,size:blob.size,...extra});toast("Saved in the app gallery. Use Share to put it in Photos.")}catch(e){toast("Could not save: "+e.message)}}
+
+/* camera */
+async function startCam(){stopCam();$("#msg").textContent="";
+ if(!navigator.mediaDevices?.getUserMedia){$("#msg").textContent="This browser has no camera API. Open the page over HTTPS in Safari or Chrome.";return}
+ try{const w=+$("#res").value;stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:w},height:{ideal:w*0.5625}},audio:false});
+  track=stream.getVideoTracks()[0];$("#vid").srcObject=stream;caps=track.getCapabilities?track.getCapabilities():{};buildCtl();drawOv();if(aiOn)aiLoop()}
+ catch(e){$("#msg").textContent=e.name=="NotAllowedError"?"Camera access is blocked. In iOS go to Settings, Safari, Camera, and allow this site. If the preview is embedded, open the page link directly.":"Camera unavailable: "+e.message}}
+function stopCam(){clearInterval(aiT);if(recorder&&recorder.state!="inactive")recorder.stop();stream?.getTracks().forEach(t=>t.stop());stream=null}
+$("#bsw").onclick=()=>{facing=facing=="environment"?"user":"environment";startCam()};
+$("#res").onchange=startCam;
+function setAsp(v){const s=$("#stage"),[a,b]=v.split("/").map(Number);s.style.aspectRatio=v;s.style.setProperty("--ar",a/b);drawOv()}
+$("#asp").onchange=e=>setAsp(e.target.value);
+async function setC(k,v){try{await track.applyConstraints({advanced:[{[k]:v}]})}catch(e){toast(k+" was refused by this camera")}}
+const CK={zoom:"Zoom",exposureCompensation:"Exposure comp.",focusDistance:"Focus distance",iso:"ISO",exposureTime:"Shutter time",colorTemperature:"White balance (K)"};
+function buildCtl(){const c=$("#ctl");c.innerHTML="";const na=[];
+ for(const k in CK){const r=caps[k];if(r&&r.max!==undefined&&r.max>r.min){const l=document.createElement("label");l.className="s";l.innerHTML=`<span>${CK[k]}</span><input type="range" min="${r.min}" max="${r.max}" step="${r.step||(r.max-r.min)/100}" value="${track.getSettings()[k]??r.min}">`;l.querySelector("input").oninput=e=>setC(k,+e.target.value);c.append(l)}else na.push(CK[k])}
+ if(caps.torch){const b=document.createElement("button");b.className="b";b.textContent="Torch";let on=0;b.onclick=()=>{on=!on;setC("torch",!!on);b.classList.toggle("on",!!on)};c.append(b)}else na.push("Torch");
+ if(na.length){const p=document.createElement("p");p.className="mu";p.style.margin="0";p.textContent="Not exposed by this browser or camera: "+na.join(", ")+".";c.append(p)}}
+
+/* overlays */
+const OV={thirds:["Rule of thirds","Place the subject or eyes on a line crossing. Keep the horizon on the upper or lower line."],golden:["Golden ratio","Lines sit at 38% and 62%. Put the subject near a crossing for a more natural balance."],diag:["Diagonals","Run strong lines corner to corner to add energy and depth."],center:["Center cross","Use for symmetry, tunnels and straight-on portraits."],safe:["Safe area","The inner box is 90%. Keep key detail inside it so crops do not cut it."],head:["Headroom","Keep eyes near the upper third line and leave a small gap above the head."],spiral:["Golden spiral","Place the main subject where the spiral tightens, near the lower right, and let lines in the scene flow toward it."],tri:["Golden triangle","Line up the main edges of the scene along the diagonal and the two lines that meet it."],c239:["2.39:1 frame","Cinematic guide. Compose inside the clear band. The saved photo is not cropped to it."],c235:["2.35:1 frame","Wide cinematic guide. The saved photo is not cropped to it."],social:["Social safe zones","Keep faces and text out of the shaded top and bottom areas, where app buttons and captions cover vertical video."],level:["Level","The line turns green when the horizon is level. Hold the phone upright. iOS asks for motion access the first time."]};
+let roll=0,lvlOn=0,lq=0;
+async function lvlStart(){if(lvlOn)return;try{if(window.DeviceOrientationEvent?.requestPermission&&await DeviceOrientationEvent.requestPermission()!="granted")return toast("Motion access was denied. Allow it in Settings, Safari.")}catch(e){return toast("Motion access is unavailable here")}
+ lvlOn=1;addEventListener("deviceorientation",e=>{if(e.gamma==null)return;roll=e.gamma;if(!lq){lq=1;requestAnimationFrame(()=>{lq=0;drawOv()})}})}
+const ovOn=new Set(["thirds"]);
+$("#ovs").innerHTML=Object.entries(OV).map(([k,v])=>`<button class="b${ovOn.has(k)?" on":""}" data-o="${k}">${v[0]}</button>`).join("");
+$("#ovs").onclick=e=>{const k=e.target.dataset.o;if(!k)return;if(k=="level"&&!ovOn.has(k))lvlStart();ovOn.has(k)?ovOn.delete(k):ovOn.add(k);e.target.classList.toggle("on");$("#ovt").textContent=ovOn.has(k)?OV[k][1]:"";drawOv()};
+$("#oop").oninput=$("#ocl").oninput=drawOv;new ResizeObserver(drawOv).observe($("#stage"));
+function drawOv(){const c=$("#ov"),r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const x=c.getContext("2d"),W=c.width,H=c.height;
+ x.strokeStyle=$("#ocl").value;x.globalAlpha=+$("#oop").value;x.lineWidth=Math.max(1,d);
+ const L=(a,b,c2,e)=>{x.beginPath();x.moveTo(a,b);x.lineTo(c2,e);x.stroke()};
+ const grid=f=>f.forEach(p=>{L(W*p,0,W*p,H);L(0,H*p,W,H*p)});
+ if(ovOn.has("thirds"))grid([1/3,2/3]);if(ovOn.has("golden"))grid([.382,.618]);
+ if(ovOn.has("diag")){L(0,0,W,H);L(W,0,0,H)}
+ if(ovOn.has("center")){L(W/2,H/2-20*d,W/2,H/2+20*d);L(W/2-20*d,H/2,W/2+20*d,H/2)}
+ if(ovOn.has("safe"))x.strokeRect(W*.05,H*.05,W*.9,H*.9);
+ if(ovOn.has("head")){x.setLineDash([8*d,6*d]);L(0,H*.1,W,H*.1);L(0,H/3,W,H/3);x.setLineDash([])}
+ if(ovOn.has("spiral")){const cx=W*.618,cy=H*.618,R=Math.min(W,H)*.75;x.beginPath();for(let t=0;t<=12;t+=.05){const r=R*Math.pow(1.618,-t*2/Math.PI),px=cx+r*Math.cos(t+Math.PI),py=cy+r*Math.sin(t+Math.PI);t?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+ if(ovOn.has("tri")){L(0,H,W,0);const f=(px,py)=>{const dx=W,dy=-H,t=(px*dx+(py-H)*dy)/(dx*dx+dy*dy);L(px,py,dx*t,H+dy*t)};f(0,0);f(W,H)}
+ const bars=r=>{const vh=Math.min(H,W/r),m=(H-vh)/2;x.save();x.globalAlpha=.6;x.fillStyle="#000";x.fillRect(0,0,W,m);x.fillRect(0,H-m,W,m);x.restore()};
+ if(ovOn.has("c239"))bars(2.39);if(ovOn.has("c235"))bars(2.35);
+ if(ovOn.has("social")){x.save();x.globalAlpha=.45;x.fillStyle="#000";x.fillRect(0,0,W,H*.12);x.fillRect(0,H*.78,W,H*.22);x.restore()}
+ if(ovOn.has("level")){x.save();x.translate(W/2,H/2);x.rotate(-roll*Math.PI/180);x.strokeStyle=Math.abs(roll)<1.5?"#5fd16b":$("#ocl").value;x.lineWidth=2*d;L(-W*.35,0,W*.35,0);x.restore();L(W*.42,H/2,W*.46,H/2);L(W*.54,H/2,W*.58,H/2)}}
+
+/* modes */
+const MODES=[["Portrait","photo","3/4",1.5,["thirds","head"],"Soft side light. Eyes on the upper third line. Step back and zoom in for flatter faces.","Natural Portrait"],
+["Landscape","photo","4/3",1,["thirds"],"Horizon on a third line. Add a foreground object for depth.","Rich Contrast"],
+["Sunset","photo","4/3",1,["golden"],"Expose for the sky: lower exposure so the sun does not clip.","Golden Hour"],
+["Night","photo","3/4",1,["thirds"],"Hold still, brace on a surface, and use the torch only for close subjects.","Cool Night"],
+["Street","photo","3/4",1,["diag"],"Look for lines and frames. Shoot quickly.","Urban Street"],
+["Food","photo","1/1",1,["center"],"Window light from the side. Shoot from above or at 45 degrees.","Clean Professional"],
+["Selfie","photo","3/4",1,["head"],"Hold the phone slightly above eye level near a window.","Natural Portrait"],
+["Cinematic Video","video","16/9",1,["thirds","safe"],"Wide frame. Move slowly and keep the horizon level.","TRIZHAX Cinematic"],
+["Vlogging","video","9/16",1,["head","safe"],"Arm’s length, light in front of you, keep eyes near the top third.","Clean Professional"]];
+let MC={},ci=null;try{MC=JSON.parse(localStorage.getItem("tzm")||"{}")}catch(e){}
+function mstore(){try{localStorage.setItem("tzm",JSON.stringify(MC))}catch(e){toast("Settings cannot be stored in this browser")}}
+function modeSave(){if(ci==null)return;const m=MODES[ci],z=track?.getSettings?.().zoom;MC[m[0]]={k:kind,a:$("#asp").value,z:z||m[3],o:[...ovOn]};mstore();toast("Saved for "+m[0]);document.querySelector('#mlist [data-m="'+ci+'"]').click()}
+function modeReset(){if(ci==null)return;delete MC[MODES[ci][0]];mstore();toast("Mode reset to default");document.querySelector('#mlist [data-m="'+ci+'"]').click()}
+$("#mlist").innerHTML=MODES.map((m,i)=>`<button class="b" data-m="${i}">${m[0]}</button>`).join("");
+$("#mlist").onclick=async e=>{const i=e.target.dataset.m;if(i==null)return;ci=+i;let m=MODES[i];const cs=MC[m[0]];if(cs)m=[m[0],cs.k,cs.a,cs.z,cs.o,m[5],m[6]];mode={n:m[0],ed:m[6]};
+ $$("#mlist .b").forEach(b=>b.classList.toggle("on",b===e.target));
+ kind=m[1];$("#bpv").textContent=kind=="photo"?"Photo":"Video";$("#shut").className="shut"+(kind=="video"?" vid":"");
+ $("#asp").value=m[2];setAsp(m[2]);ovOn.clear();m[4].forEach(k=>ovOn.add(k));
+ $$("#ovs .b").forEach(b=>b.classList.toggle("on",ovOn.has(b.dataset.o)));
+ const done=["aspect "+m[2].replace("/",":"),"overlays "+m[4].map(k=>OV[k][0]).join(", ")],hand=["ISO and shutter","white balance","frame rate"];
+ if(stream){if(caps.zoom){const z=Math.min(Math.max(m[3],caps.zoom.min),caps.zoom.max);await setC("zoom",z);done.push("zoom "+z.toFixed(1)+"x")}else hand.push("zoom (pinch or move closer)")}
+ $("#minfo").innerHTML=`<h3>${m[0]}</h3><p>${m[5]}</p><p class="mu">Set for you: ${done.join("; ")}.<br>Set it yourself: ${hand.join(", ")}.<br>Suggested edit preset: ${m[6]}.</p>${cs?'<p class="mu">Using your saved settings for this mode.</p>':''}<div class="row"><button class="b ac" onclick="show('cam')">Open camera</button><button class="b" onclick="modeSave()">Save current camera settings here</button><button class="b" onclick="modeReset()">Reset to default</button></div>`}
+$("#bpv").onclick=()=>{kind=kind=="photo"?"video":"photo";$("#bpv").textContent=kind=="photo"?"Photo":"Video";$("#shut").className="shut"+(kind=="video"?" vid":"")};
+
+/* capture */
+function wait(s){return new Promise(r=>{let n=s;const e=$("#cd");(function t(){e.textContent=n>0?n:"";if(n--<=0)return r();setTimeout(t,1000)})()})}
+async function snap(){const v=$("#vid");if(!v.videoWidth)return toast("The camera is not ready");
+ const [a,b]=$("#asp").value.split("/").map(Number),r=a/b;let w=v.videoWidth,h=v.videoHeight,sx=0,sy=0;
+ if(w/h>r){const nw=h*r;sx=(w-nw)/2;w=nw}else{const nh=w/r;sy=(h-nh)/2;h=nh}
+ const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(v,sx,sy,w,h,0,0,w,h);
+ c.toBlob(b=>save(b,"photo",{w:Math.round(w),h:Math.round(h)}),"image/jpeg",.95);navigator.vibrate?.(20)}
+$("#shut").onclick=async()=>{if(!stream)return toast("Start the camera first");
+ if(kind=="photo"){await wait(+$("#tmr").value);return snap()}
+ if(recorder&&recorder.state=="recording"){recorder.stop();return}
+ await wait(+$("#tmr").value);
+ if(!window.MediaRecorder)return toast("Video recording is not supported here");
+ let ms=stream;try{const a=await navigator.mediaDevices.getUserMedia({audio:true});ms=new MediaStream([...stream.getVideoTracks(),...a.getAudioTracks()])}catch(e){toast("No microphone access. Recording without sound.")}
+ const mt=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));
+ recorder=new MediaRecorder(ms,mt?{mimeType:mt}:{});chunks=[];recorder.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ recorder.onstop=()=>{clearInterval(recT);$("#rec").hidden=true;$("#shut").classList.remove("rec");ms.getAudioTracks().forEach(t=>t.stop());const b=new Blob(chunks,{type:recorder.mimeType||mt});save(b,"video",{dur:Math.round((Date.now()-recS)/1000)})};
+ recorder.start(1000);recS=Date.now();$("#rec").hidden=false;$("#shut").classList.add("rec");
+ recT=setInterval(()=>{const s=Math.floor((Date.now()-recS)/1000);$("#rec").textContent="REC "+String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},500)};
+
+/* AI exposure assistant: real histogram analysis, on device */
+let aiOn=false;
+$("#bai").onclick=()=>{aiOn=!aiOn;$("#bai").textContent="AI exposure check: "+(aiOn?"on":"off");$("#bai").classList.toggle("on",aiOn);$("#ai").hidden=!aiOn;clearInterval(aiT);if(aiOn)aiLoop()};
+function aiLoop(){const c=document.createElement("canvas");c.width=64;c.height=48;const x=c.getContext("2d",{willReadFrequently:true});
+ aiT=setInterval(async()=>{const v=$("#vid");if(!v.videoWidth||document.hidden)return;x.drawImage(v,0,0,64,48);const d=x.getImageData(0,0,64,48).data;let s=0,hi=0,lo=0,n=d.length/4;
+  for(let i=0;i<d.length;i+=4){const y=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];s+=y;if(y>245)hi++;if(y<10)lo++}
+  const m=s/n,H=hi/n*100,L=lo/n*100,t=[];
+  if(H>8)t.push(`Highlights clipped (${H.toFixed(0)}% of frame). Lower exposure.`);if(L>25)t.push(`Deep shadows (${L.toFixed(0)}%). Add light or raise exposure.`);
+  if(m<60)t.push("Scene looks dark.");else if(m>190)t.push("Scene looks bright.");if(!t.length)t.push("Exposure looks balanced.");
+  let f="Face detection is not supported in this browser.";
+  if(window.FaceDetector){try{window.fd=window.fd||new FaceDetector({fastMode:true,maxDetectedFaces:5});const fs=await fd.detect(v);if(!fs.length)f="No faces found.";else{const b=fs.map(a=>a.boundingBox).sort((a,c)=>c.width*c.height-a.width*a.height)[0],hr=b.top/v.videoHeight,cx=(b.left+b.width/2)/v.videoWidth,g=[];if(hr<.04)g.push("Leave more room above the head.");else if(hr>.3)g.push("Lots of space above the head. Tilt down or lower the camera.");if(cx<.25)g.push("Subject is far left. Recompose or move right.");if(cx>.75)g.push("Subject is far right. Recompose or move left.");if(b.width/v.videoWidth<.12)g.push("Move closer.");f=fs.length+" face"+(fs.length>1?"s":"")+" found by the browser’s built-in detector, which can be wrong. "+g.join(" ")}}catch(e){f="Face detection failed on this device."}}
+  $("#ai").textContent=t.join(" ")+" "+f+` Mean brightness ${m.toFixed(0)}/255, measured on this device.`},1000)}
+
+/* gallery */
+async function renderGal(){fopts();const fv=$("#gf").value;const all=(await dbAll()).sort((a,b)=>b.ts-a.ts).filter(o=>fv=="all"||(fv=="fav"?o.fav:fv=="photo"||fv=="video"?o.kind==fv:"a:"+o.album==fv));$("#gempty").hidden=!!all.length;
+ $("#gg").innerHTML="";all.forEach(o=>{const t=document.createElement("button");t.className="t";
+  if(o.kind=="photo")t.style.backgroundImage=`url(${URL.createObjectURL(o.blob)})`;else t.textContent="Video "+(o.dur||0)+"s";
+  if(o.fav)t.innerHTML+="<i>★</i>";t.onclick=()=>open(o);$("#gg").append(t)})}
+function open(o){curId=o.id;const u=URL.createObjectURL(o.blob);$("#vm").innerHTML=o.kind=="photo"?`<img src="${u}" alt="">`:`<video src="${u}" controls playsinline></video>`;
+ vopts(o);$("#vw").style.display="flex";$("#ve").hidden=o.kind!="photo";$("#vf").textContent=o.fav?"Unfavorite":"Favorite";$("#vw").o=o;$("#vw").u=u}
+const cur=()=>$("#vw").o,ext=o=>o.type.includes("mp4")?"mp4":o.type.includes("webm")?"webm":"jpg";
+$("#vx").onclick=()=>{$("#vm").innerHTML="";$("#vw").style.display="none";URL.revokeObjectURL($("#vw").u);renderGal()};
+$("#vf").onclick=async()=>{const o=cur();o.fav=o.fav?0:1;await dbPut(o);$("#vf").textContent=o.fav?"Unfavorite":"Favorite"};
+$("#vd").onclick=()=>{const o=cur(),a=document.createElement("a");a.href=$("#vw").u;a.download=`trizhax-${o.ts}.${ext(o)}`;a.click()};
+$("#vs").onclick=async()=>{const o=cur(),f=new File([o.blob],`trizhax-${o.ts}.${ext(o)}`,{type:o.type});
+ if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});toast("Share sheet closed. Confirm in iOS that it was saved.")}catch(e){}else toast("Sharing files is not supported here. Use Download.")};
+let dArm=0;$("#vr").onclick=async()=>{if(!dArm){dArm=1;$("#vr").textContent="Tap again to delete";setTimeout(()=>{dArm=0;$("#vr").textContent="Delete"},3000);return}dArm=0;$("#vr").textContent="Delete";await dbDel(cur().id);$("#vx").onclick()};
+$("#ve").onclick=()=>{const o=cur();$("#vx").onclick();openEditor(o)};
+
+/* editor: real per-pixel operations, non-destructive */
+const SL=[["ex","Exposure",-2,2,.05],["co","Contrast",-.5,.5,.01],["sa","Saturation",-1,1,.02],["te","Temperature",-.4,.4,.01],["vi","Vignette",0,1,.02]];
+const EP={"TRIZHAX Cinematic":{ex:-.1,co:.18,sa:-.1,te:-.06,vi:.35},"Rich Contrast":{ex:0,co:.3,sa:.2,te:0,vi:.15},"Golden Hour":{ex:.1,co:.1,sa:.15,te:.25,vi:.2},"Moody Dark":{ex:-.5,co:.25,sa:-.2,te:-.08,vi:.5},"Natural Portrait":{ex:.1,co:.05,sa:-.05,te:.05,vi:.1},"Cool Night":{ex:.15,co:.15,sa:.05,te:-.25,vi:.3},"Urban Street":{ex:0,co:.3,sa:-.3,te:-.04,vi:.25},"Clean Professional":{ex:.1,co:.08,sa:.05,te:0,vi:0}};
+const Z={ex:0,co:0,sa:0,te:0,vi:0};
+let CP={};try{CP=JSON.parse(localStorage.getItem("tzp")||"{}")}catch(e){}
+function plist(){const l=$("#epl");l.innerHTML="";Object.keys({...EP,...CP}).forEach(k=>{const b=document.createElement("button");b.className="b"+(CP[k]?" ac":"");b.dataset.p=k;b.textContent=k;l.append(b)})}
+function pstore(){try{localStorage.setItem("tzp",JSON.stringify(CP))}catch(e){toast("Presets cannot be stored in this browser")}}
+plist();
+$("#esl").innerHTML=SL.map(s=>`<label class="s"><span>${s[1]}</span><input type="range" data-k="${s[0]}" min="${s[2]}" max="${s[3]}" step="${s[4]}" value="0"></label>`).join("");
+function proc(img,p){const d=img.data,W=img.width,H=img.height,g=Math.pow(2,p.ex),k=1+p.co*2,cx=W/2,cy=H/2,md=cx*cx+cy*cy;
+ for(let i=0;i<d.length;i+=4){let r=d[i]*g,gg=d[i+1]*g,b=d[i+2]*g;r*=1+p.te;b*=1-p.te;
+  r=(r-128)*k+128;gg=(gg-128)*k+128;b=(b-128)*k+128;const y=.299*r+.587*gg+.114*b,s=1+p.sa;r=y+(r-y)*s;gg=y+(gg-y)*s;b=y+(b-y)*s;
+  if(p.vi){const px=(i/4)%W-cx,py=((i/4)/W|0)-cy,f=1-p.vi*(px*px+py*py)/md;r*=f;gg*=f;b*=f}
+  d[i]=r;d[i+1]=gg;d[i+2]=b}return img}
+async function openEditor(o){const bm=await createImageBitmap(o.blob),sc=Math.min(1,900/bm.width),c=$("#ec");c.width=bm.width*sc;c.height=bm.height*sc;
+ c.getContext("2d").drawImage(bm,0,0,c.width,c.height);edit={bm,o,base:c.getContext("2d").getImageData(0,0,c.width,c.height),p:{...Z}};
+ $("#edempty").hidden=true;$("#edw").hidden=false;show("ed");$("#edempty").hidden=true;$("#edw").hidden=false;syncSl();if(o.mode&&EP[mode?.ed]&&0)0}
+function render(){if(!edit)return;const c=$("#ec"),x=c.getContext("2d"),img=new ImageData(new Uint8ClampedArray(edit.base.data),edit.base.width,edit.base.height);x.putImageData(proc(img,edit.p),0,0)}
+function syncSl(){$$("#esl input").forEach(i=>i.value=edit.p[i.dataset.k]);render()}
+$("#esl").oninput=e=>{edit.p[e.target.dataset.k]=+e.target.value;render()};
+$("#epl").onclick=e=>{const k=e.target.dataset.p;if(k&&edit){edit.p={...(CP[k]||EP[k])};edit.preset=k;syncSl()}};
+$("#epsv").onclick=()=>{const n=$("#epn").value.trim();if(!edit)return;if(!n||EP[n])return toast("Enter a new name. Built-in names are taken.");CP[n]={...edit.p};edit.preset=n;pstore();plist();toast("Preset saved")};
+$("#epdl").onclick=()=>{if(edit&&CP[edit.preset]){delete CP[edit.preset];edit.preset=null;pstore();plist();toast("Preset deleted")}else toast("Select one of your saved presets first")};
+const pn=()=>{const n=$("#epn").value.trim();return n&&!EP[n]&&!CP[n]?n:null};
+$("#eprn").onclick=()=>{const o=edit?.preset,n=pn();if(!o||!CP[o])return toast("Select one of your saved presets to rename");if(!n)return toast("Enter a new, unused name");CP[n]=CP[o];delete CP[o];edit.preset=n;pstore();plist()};
+$("#epdp").onclick=()=>{const o=edit?.preset;if(!o)return toast("Select a preset to duplicate");let n=pn()||o+" copy";while(EP[n]||CP[n])n+=" copy";CP[n]={...(CP[o]||EP[o])};pstore();plist();toast("Duplicated as "+n)};
+let AL=[];try{AL=JSON.parse(localStorage.getItem("tza")||"[]")}catch(e){}
+const asave=()=>{try{localStorage.setItem("tza",JSON.stringify(AL))}catch(e){toast("Albums cannot be stored in this browser")}};
+function fopts(){const f=$("#gf"),v=f.value||"all";f.innerHTML="";[["all","All"],["fav","Favorites"],["photo","Photos"],["video","Videos"],...AL.map(a=>["a:"+a,"Album: "+a])].forEach(([k,t])=>{const o=document.createElement("option");o.value=k;o.textContent=t;f.append(o)});f.value=[...f.options].some(o=>o.value==v)?v:"all"}
+function vopts(o){const s=$("#va");s.innerHTML="";[["","No album"],...AL.map(a=>[a,a])].forEach(([v,t])=>{const e=document.createElement("option");e.value=v;e.textContent=t;s.append(e)});s.value=o.album||""}
+$("#va").onchange=async e=>{const o=cur();o.album=e.target.value||undefined;await dbPut(o);toast("Album updated")};
+$("#gf").onchange=renderGal;
+$("#gaa").onclick=()=>{const n=$("#gan").value.trim();if(!n||AL.includes(n))return toast("Enter a new album name");AL.push(n);asave();$("#gan").value="";fopts();$("#gf").value="a:"+n;renderGal()};
+$("#gad").onclick=async()=>{const v=$("#gf").value;if(!v.startsWith("a:"))return toast("Select an album in the filter first");const n=v.slice(2);AL=AL.filter(a=>a!=n);asave();for(const o of await dbAll())if(o.album==n){delete o.album;await dbPut(o)}toast("Album deleted. Its files are still in All.");$("#gf").value="all";renderGal()};
+$("#ers").onclick=()=>{edit.p={...Z};syncSl()};
+const cmp=on=>{if(!edit)return;on?$("#ec").getContext("2d").putImageData(edit.base,0,0):render()};
+$("#ecmp").onpointerdown=()=>cmp(1);$("#ecmp").onpointerup=$("#ecmp").onpointerleave=()=>cmp(0);
+$("#esv").onclick=async()=>{const bm=edit.bm,c=document.createElement("canvas");c.width=bm.width;c.height=bm.height;const x=c.getContext("2d");x.drawImage(bm,0,0);
+ x.putImageData(proc(x.getImageData(0,0,c.width,c.height),edit.p),0,0);c.toBlob(b=>save(b,"photo",{w:c.width,h:c.height,edited:1,from:edit.o.id}),"image/jpeg",.92)};
+
+/* info */
+async function info(){const mt=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9,opus","video/webm"];
+ $("#caps").textContent=["Camera API: "+!!navigator.mediaDevices?.getUserMedia,"Video recording: "+!!window.MediaRecorder,"Recording formats: "+(window.MediaRecorder?mt.filter(t=>MediaRecorder.isTypeSupported(t)).join(", ")||"none":"n/a"),"File sharing: "+!!navigator.canShare,"Torch, zoom, exposure, ISO and focus appear on the camera screen only if the camera reports them.","Not available in any browser: native RAW, ProRes, Dolby Vision, Photographic Styles."].join("\n");
+ let t="";try{if(navigator.storage?.persist)t+=(await navigator.storage.persist())?"Persistent storage granted. ":"Persistent storage not granted; the browser may clear data under pressure. ";const e=await navigator.storage.estimate();t+=`Using ${(e.usage/1e6).toFixed(1)} MB of ${(e.quota/1e6).toFixed(0)} MB.`}catch(e){t="Storage details unavailable."}
+ $("#sto").textContent=t}
+let pd=0,pz=1,pb=0;const st=$("#stage"),dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+st.addEventListener("touchstart",e=>{if(e.touches.length==2&&caps.zoom){pd=dist(e.touches);pz=track.getSettings().zoom||1}},{passive:true});
+st.addEventListener("touchmove",e=>{if(e.touches.length!=2||!pd||!caps.zoom)return;e.preventDefault();const z=Math.min(Math.max(pz*dist(e.touches)/pd,caps.zoom.min),caps.zoom.max);if(!pb){pb=1;track.applyConstraints({advanced:[{zoom:z}]}).catch(()=>{}).finally(()=>pb=0)}},{passive:false});
+st.addEventListener("touchend",()=>pd=0);
+const mq=matchMedia("(min-width:820px) and (hover:hover) and (pointer:fine)");let lay="auto";try{lay=localStorage.getItem("tzl")||"auto"}catch(e){}
+function applyLay(){const d=lay=="desktop"||(lay=="auto"&&mq.matches);document.documentElement.classList.toggle("desk",d);$("#layn").textContent="Showing the "+(d?"desktop":"mobile")+" layout"+(lay=="auto"?" (detected)":"")+".";$("#lay").value=lay;requestAnimationFrame(drawOv)}
+mq.addEventListener?.("change",applyLay);$("#lay").onchange=e=>{lay=e.target.value;try{localStorage.setItem("tzl",lay)}catch(x){}applyLay()};applyLay();
+addEventListener("keydown",e=>{if(e.code!="Space"||!$("#v-cam").classList.contains("on"))return;if(["INPUT","SELECT","BUTTON","TEXTAREA"].includes(e.target.tagName))return;e.preventDefault();$("#shut").click()});
+setTimeout(()=>{const s=$("#sp");if(!s)return;s.style.opacity=0;setTimeout(()=>s.remove(),450)},1500);$("#sp").onclick=()=>$("#sp").remove();
+(()=>{const c=document.createElement("canvas");c.width=c.height=180;const x=c.getContext("2d");x.fillStyle="#050505";x.fillRect(0,0,180,180);x.translate(90,90);x.strokeStyle=x.fillStyle="#d9a93c";x.lineWidth=7;x.lineCap="round";x.beginPath();x.arc(0,0,66,0,7);x.stroke();for(let i=0;i<6;i++){x.beginPath();x.moveTo(0,-62);x.lineTo(30,-7);x.stroke();x.rotate(Math.PI/3)}x.beginPath();x.arc(0,0,17,0,7);x.fill();const l=document.createElement("link");l.rel="apple-touch-icon";l.href=c.toDataURL("image/png");document.head.append(l)})();
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCam();else if($("#v-cam").classList.contains("on"))startCam()});
+startCam();
+</script></body></html>
